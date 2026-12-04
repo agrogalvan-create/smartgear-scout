@@ -1,5 +1,13 @@
 # SmartGear Scout — deployment runbook
 
+## Residential Irrigation Review pilot
+
+The build publishes `irrigation-review.html` and adds it to navigation and the sitemap when `IRRIGATION_FORM_ENDPOINT` is set. Without it, the source page can be opened locally as a preview with submission disabled.
+
+Before enabling the pilot, configure a public HTTPS form endpoint that accepts multipart POST requests with fields `email`, `zip`, `system`, `issue`, and optional repeated `photos` uploads. Configure server-side validation, file type and size limits, private attachment storage, spam protection, and delivery to the project inbox. The endpoint should show a confirmation or a recoverable error after submission.
+
+Set `IRRIGATION_FORM_ENDPOINT` in the Cloudflare Pages preview environment first. Submit a test request with a sample image, verify delivery and attachment access in the inbox, and check the success and error responses. Then set the same variable in production and deploy.
+
 ## Recommended evaluation: Cloudflare Pages Free
 Official documentation: https://developers.cloudflare.com/pages/ and https://developers.cloudflare.com/pages/platform/limits/
 

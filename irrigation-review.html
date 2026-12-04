@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get a remote review of your existing residential irrigation system and a written plan for what to check or improve.">
+  <title>Residential Irrigation Review | SmartGear Scout</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f7f9; color: #193047; font: 1rem/1.6 system-ui, sans-serif; }
+    main, nav { max-width: 960px; margin: auto; padding: 24px; }
+    a { color: #17628b; }
+    header { max-width: 670px; margin-bottom: 32px; }
+    h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.08; margin: 0; }
+    h2 { line-height: 1.2; margin-top: 0; }
+    .layout { display: grid; gap: 24px; grid-template-columns: 1fr 1.35fr; align-items: start; }
+    section { padding: clamp(18px, 4vw, 30px); background: white; border: 1px solid #dce6ec; border-radius: 12px; }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    label { display: block; font-weight: 650; margin-top: 14px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; padding: 8px; border: 1px solid #788d9e; border-radius: 5px; }
+    textarea { min-height: 105px; resize: vertical; }
+    button { margin-top: 18px; padding: 10px 16px; border: 0; border-radius: 6px; background: #17628b; color: white; font-weight: 650; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    small { display: block; margin-top: 5px; }
+    :focus-visible { outline: 3px solid #17628b; outline-offset: 3px; }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main"><a href="index.html">SmartGear Scout</a></nav>
+  <main>
+    <header>
+      <h1>Residential Irrigation Review</h1>
+      <p>Get a remote technical review of your existing sprinkler or drip system in the United States. I’ll review what you send and suggest what to check, change, or discuss with a local installer.</p>
+    </header>
+    <div class="layout">
+      <section aria-labelledby="deliverable">
+        <h2 id="deliverable">What you’ll receive</h2>
+        <ul>
+          <li>A preliminary assessment based on your photos, sketch, and description.</li>
+          <li>A written plan with prioritized checks and suggested improvements.</li>
+          <li>Equipment specifications to compare, where relevant.</li>
+        </ul>
+        <p>Common issues include dry spots, uneven coverage, and zones that run poorly. The review is based on the information you provide. On-site testing, installation, and code verification are outside its scope.</p>
+      </section>
+      <section aria-labelledby="request-title">
+        <h2 id="request-title">Request a review</h2>
+        <p>I’ll confirm whether your system is a fit and email a quote before any paid work begins.</p>
+        <p data-intake-preview>Preview only. Requests are not open yet.</p>
+        <form method="post" action="__IRRIGATION_FORM_ENDPOINT__" enctype="multipart/form-data">
+          <fieldset disabled data-intake-fields>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
+            <label for="zip">ZIP code</label>
+            <input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+            <label for="system">System type</label>
+            <select id="system" name="system" required>
+              <option value="">Select a system</option>
+              <option>Sprinklers</option>
+              <option>Drip irrigation</option>
+              <option>Both</option>
+              <option>Unsure</option>
+            </select>
+            <label for="issue">What’s happening?</label>
+            <textarea id="issue" name="issue" maxlength="2000" required placeholder="Which areas or zones are affected?"></textarea>
+            <label for="photos">Photos or sketch (optional)</label>
+            <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photo-tip">
+            <small id="photo-tip">Use JPG, PNG, or WebP. Show the affected area or equipment label and crop out people, house numbers, and other identifying details.</small>
+            <small>SmartGear Scout uses your details to evaluate and respond to your request.</small>
+            <button type="submit">Request an irrigation review</button>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

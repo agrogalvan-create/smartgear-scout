@@ -48,7 +48,7 @@
         <h2 id="request-title">Request a review</h2>
         <p>I’ll confirm whether your system is a fit and email a quote before any paid work begins.</p>
         <p data-intake-preview>Preview only. Requests are not open yet.</p>
-        <form method="post" action="__IRRIGATION_FORM_ENDPOINT__" enctype="multipart/form-data">
+        <form method="post" action="__IRRIGATION_FORM_ENDPOINT__">
           <fieldset disabled data-intake-fields>
             <label for="email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
@@ -64,9 +64,7 @@
             </select>
             <label for="issue">What’s happening?</label>
             <textarea id="issue" name="issue" maxlength="2000" required placeholder="Which areas or zones are affected?"></textarea>
-            <label for="photos">Photos or sketch (optional)</label>
-            <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photo-tip">
-            <small id="photo-tip">Use JPG, PNG, or WebP. Show the affected area or equipment label and crop out people, house numbers, and other identifying details.</small>
+            <small>After I reply, you can send photos or a sketch by email. Please crop out faces, house numbers, and other identifying details.</small>
             <small>SmartGear Scout uses your details to evaluate and respond to your request.</small>
             <button type="submit">Request an irrigation review</button>
           </fieldset>

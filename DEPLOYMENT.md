@@ -1,5 +1,13 @@
 # SmartGear Scout — deployment runbook
 
+## Residential Irrigation Review pilot
+
+The build publishes `irrigation-review.html` and adds it to navigation and the sitemap when `IRRIGATION_FORM_ENDPOINT` is set. Without it, the source page can be opened locally as a preview with submission disabled.
+
+Create a Formspree form and set the verified project inbox as the notification recipient. The form accepts a standard POST with fields `email`, `zip`, `system`, and `issue`. Request photos by replying to the customer after reviewing the initial inquiry.
+
+Set `IRRIGATION_FORM_ENDPOINT` in the Cloudflare Pages preview environment first. Submit a test request with sample details, verify delivery in the inbox, and check the success and error responses. Then set the same variable in production and deploy.
+
 ## Recommended evaluation: Cloudflare Pages Free
 Official documentation: https://developers.cloudflare.com/pages/ and https://developers.cloudflare.com/pages/platform/limits/
 

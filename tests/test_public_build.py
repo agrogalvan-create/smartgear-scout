@@ -59,9 +59,26 @@ class PublicBuildTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0, site_url)
 
     def test_public_output_and_sitemap(self):
-        env = dict(os.environ, SITE_URL="https://example.com/smartgear-scout")
+        self._check_public_output_and_sitemap(irrigation_endpoint="")
+
+    def test_public_output_and_sitemap_with_irrigation_review(self):
+        self._check_public_output_and_sitemap(
+            irrigation_endpoint="https://forms.example.invalid/irrigation"
+        )
+
+    def _check_public_output_and_sitemap(self, irrigation_endpoint):
+        env = dict(
+            os.environ,
+            SITE_URL="https://example.com/smartgear-scout",
+            IRRIGATION_FORM_ENDPOINT=irrigation_endpoint,
+        )
         subprocess.run([sys.executable, str(ROOT / "scripts/build_site.py")],
                        cwd=ROOT, env=env, check=True, capture_output=True, text=True)
+        self.assertEqual(
+            (DIST / "irrigation-review.html").is_file(),
+            bool(irrigation_endpoint),
+            "Publish irrigation-review.html only when intake is configured",
+        )
         self.assertTrue((DIST / "index.html").is_file())
         self.assertTrue((DIST / "disclosure.html").is_file())
         self.assertTrue((DIST / "about.html").is_file())

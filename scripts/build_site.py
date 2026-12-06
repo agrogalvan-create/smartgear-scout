@@ -11,7 +11,7 @@ out = root / "dist"
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-for name in ("index.html", "about.html", "disclosure.html", "robots.txt"):
+for name in ("index.html", "about.html", "disclosure.html", "irrigation-consulting.html", "robots.txt"):
     src = root / name
     if src.is_file():
         shutil.copy2(src, out / name)
